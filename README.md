@@ -128,7 +128,7 @@ Medical_AI_Chatbot/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/arish096/MedVitals.AI
 cd Medical_AI_Chatbot
 ```
 
