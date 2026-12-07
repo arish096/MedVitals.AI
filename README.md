@@ -30,15 +30,15 @@ The project uses AI models through **OpenRouter** to generate educational health
                  │   User Input     │
                  └────────┬─────────┘
                           │
-          ┌───────────────┼────────────────┐
-          │               │                │
-          ▼               ▼                ▼
-       💬 Text         🖼️ Image          🎥 Video
-          │               │                │
-          ▼               ▼                ▼
-      Text AI        Vision AI       Frame Extraction
-          │               │                │
-          └───────────────┼────────────────┘
+         ┌────────────────┼────────────────┐
+         │                │                │
+         ▼                ▼                ▼
+      💬 Text          🖼️ Image          🎥 Video
+         │                │                │
+         ▼                ▼                ▼
+     Text AI          Vision AI      Frame Extraction
+         │                │                │
+         └────────────────┼────────────────┘
                           │
                           ▼
                  🤖 AI Response
@@ -46,6 +46,97 @@ The project uses AI models through **OpenRouter** to generate educational health
               ┌───────────┼───────────┐
               ▼           ▼           ▼
            🔊 Audio      📄 PDF     💬 History
+```
+
+### 🏗️ System Architecture
+
+The following diagram illustrates the high-level architecture of MedVitals AI and how its different components interact.
+
+```mermaid
+flowchart TB
+    U(["👤 User"])
+
+    subgraph INPUT["Multimodal Input Layer"]
+        A["💬 Text Input"]
+        B["🖼️ Image Upload"]
+        C["🎥 Video Upload"]
+        D["🎤 Voice Input"]
+    end
+
+    subgraph APP["Application Layer"]
+        E["🐍 Python"]
+        F["🌐 Streamlit UI"]
+        G["Input Processing"]
+    end
+
+    subgraph AI["AI Processing Layer"]
+        H["OpenRouter API"]
+        I["Text AI Models"]
+        J["Vision AI Models"]
+    end
+
+    subgraph OUTPUT["Output Layer"]
+        K["🤖 AI Response"]
+        L["🔊 Voice Response"]
+        M["📄 PDF Report"]
+        N["💬 Chat History"]
+    end
+
+    U --> F
+    A --> G
+    B --> G
+    C --> G
+    D --> G
+
+    F --> E
+    E --> G
+    G --> H
+    H --> I
+    H --> J
+    I --> K
+    J --> K
+
+    K --> L
+    K --> M
+    K --> N
+
+    style U fill:#312E81,color:#fff
+    style F fill:#6D28D9,color:#fff
+    style H fill:#4338CA,color:#fff
+    style K fill:#7C3AED,color:#fff
+```
+
+### 🔄 Multimodal Processing Workflow
+
+```mermaid
+flowchart TD
+    A(["Start"]) --> B["Receive User Input"]
+
+    B --> C{"Input Type"}
+
+    C -->|Text| D["Process Text"]
+    C -->|Image| E["Process Image"]
+    C -->|Video| F["Extract Selected Frames"]
+    C -->|Voice| G["Speech-to-Text"]
+
+    D --> H["AI Processing"]
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I["OpenRouter API"]
+    I --> J["Generate AI Response"]
+    J --> K["Display Response"]
+
+    K --> L["Optional Output Generation"]
+    L --> M["Audio Response"]
+    L --> N["PDF Report"]
+    L --> O["Save Chat History"]
+
+    style A fill:#312E81,color:#fff
+    style I fill:#6D28D9,color:#fff
+    style J fill:#4338CA,color:#fff
+    style K fill:#7C3AED,color:#fff
 ```
 
 ---
@@ -198,13 +289,13 @@ The application will open in your browser.
 
 ## 🖼️ Supported Inputs
 
-| Input                | Feature          |
-| -------------------- | ---------------- |
-| 💬 Text              | Symptom Analysis |
-| 🖼️ JPG / JPEG / PNG | Image Analysis   |
-| 🎥 MP4 / MOV / AVI   | Video Analysis   |
-| 🎤 Voice             | Speech-to-Text   |
-| 🔊 AI Response       | Text-to-Speech   |
+| Input | Feature |
+|---|---|
+| 💬 Text | Symptom Analysis |
+| 🖼️ JPG / JPEG / PNG | Image Analysis |
+| 🎥 MP4 / MOV / AVI | Video Analysis |
+| 🎤 Voice | Speech-to-Text |
+| 🔊 AI Response | Text-to-Speech |
 
 ---
 
@@ -217,6 +308,26 @@ MedVitals AI can generate:
 * PDF reports
 * Extracted video frames
 * Local chat history
+
+### 📊 Output Generation Workflow
+
+```mermaid
+flowchart LR
+    A["🤖 AI Analysis"] --> B["Structured Response"]
+
+    B --> C["🔊 Text-to-Speech"]
+    B --> D["📄 PDF Generation"]
+    B --> E["💬 Chat History"]
+
+    C --> F["Audio Output"]
+    D --> G["Downloadable Report"]
+    E --> H["Saved Conversations"]
+
+    style A fill:#312E81,color:#fff
+    style B fill:#4338CA,color:#fff
+    style F fill:#6D28D9,color:#fff
+    style G fill:#7C3AED,color:#fff
+```
 
 ---
 
@@ -296,3 +407,15 @@ Built as an AI/ML and multimodal application project using Python, Streamlit, Op
 ## ⭐ If You Like This Project
 
 If you find this project interesting, consider giving the repository a ⭐ on GitHub.
+
+[![GitHub](https://img.shields.io/badge/GitHub-MedVitals.AI-181717?style=for-the-badge&logo=github)](https://github.com/arish096/MedVitals.AI)
+
+<div align="center">
+
+### 🏥 MedVitals AI
+
+**Multimodal AI. Smarter Interaction. Educational Health Insights.**
+
+**Built with ❤️ by Arish Islam**
+
+</div>
